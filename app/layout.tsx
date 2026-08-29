@@ -9,7 +9,8 @@ import { getSiteUrl, SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
-const googleSiteVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+const googleSiteVerification =
+  process.env.GOOGLE_SITE_VERIFICATION?.trim() || "WqnnAMVxtt7Ii-5c22EeSiJn3QU9B3l4YlCZovDP5t0";
 
 export const metadata: Metadata = {
   metadataBase: getSiteUrl(),
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  verification: googleSiteVerification ? { google: googleSiteVerification } : undefined,
+  verification: { google: googleSiteVerification },
   openGraph: {
     type: "website",
     url: "/",
