@@ -7,8 +7,21 @@ import { SiteFooter } from "@/components/site-footer";
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
+const FALLBACK_SITE_URL = "https://howmuchismydomain.com";
+
+function getMetadataBase(): URL {
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (!configured) return new URL(FALLBACK_SITE_URL);
+
+  try {
+    return new URL(configured.includes("://") ? configured : `https://${configured}`);
+  } catch {
+    return new URL(FALLBACK_SITE_URL);
+  }
+}
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: getMetadataBase(),
   title: {
     default: "howmuchismydomain — domain intelligence and valuation",
     template: "%s · howmuchismydomain",
