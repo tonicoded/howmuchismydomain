@@ -6,9 +6,17 @@ import { SCORE_MODEL_VERSION } from "@/lib/domain/scoring";
 import { VALUATION_MODEL_VERSION } from "@/lib/domain/valuation";
 
 export const metadata: Metadata = {
-  title: "about",
+  title: "How Domain Valuation Works",
   description:
-    "how howmuchismydomain scores and values domain names, where its data comes from, and what it deliberately does not claim to know.",
+    "Learn how howmuchismydomain estimates domain value, scores name quality, separates wholesale from end-user pricing and labels every data source.",
+  alternates: { canonical: "/about" },
+  openGraph: {
+    type: "article",
+    url: "/about",
+    title: "How Domain Valuation Works",
+    description:
+      "The transparent methodology behind the howmuchismydomain value checker, including scoring, market evidence, registration data and limitations.",
+  },
 };
 
 const NUMBER_CLASSES = [
@@ -31,19 +39,22 @@ export default function AboutPage() {
     <main className="mx-auto w-full max-w-2xl px-5 pt-10 pb-4 sm:px-8 sm:pt-14">
       <p className="label">About</p>
       <h1 className="mt-3 text-[28px] leading-tight font-medium tracking-[-0.035em] sm:text-[34px]">
-        A research tool for domain names.
+        how domain valuation works.
       </h1>
       <p className="mt-4 text-[15.5px] leading-[1.7] text-ink-2">
-        howmuchismydomain answers one question: what is this domain, and what is it plausibly worth? Search a
-        name and you get its registration record, a transparent quality score, and an experimental
-        valuation range — with every number labelled by where it came from.
+        howmuchismydomain answers one question: how much is this domain plausibly worth? Search a
+        name and the free domain value checker returns its registration record, a transparent quality
+        score, and experimental wholesale and end-user valuation ranges—with every number labelled
+        by where it came from.
       </p>
+      <p className="mt-3 text-[12px] text-ink-4">methodology reviewed 29 august 2026</p>
 
       <Section title="What it isn't">
         <p>
           It isn&apos;t a marketplace, a registrar, an auction, or a brokerage. Nothing here is for
-          sale, there are no accounts, and no search is stored. Links to registrars are plain links,
-          not affiliate links.
+          sale, there are no accounts, and the application does not maintain personal search histories.
+          Anonymous, aggregate page-view measurement is provided by Vercel Web Analytics. Links to
+          registrars are plain links, not affiliate links.
         </p>
       </Section>
 
@@ -80,11 +91,10 @@ export default function AboutPage() {
           model evidence — they are not silently relabelled as completed transactions.
         </p>
         <p>
-          Discovery also uses NameBio&apos;s attributed retail keyword statistics as a real historical
-          demand signal. The homepage market tape discovers owner-published RFC 10023 listings,
-          ranks them locally, then verifies each selected listing against authoritative DNS before
-          calling it live. Approved NameBio sales and Sedo listings can supplement that feed. Without
-          a live response it says &ldquo;reported archive&rdquo; instead of pretending editorial data is live.
+          Discovery generates candidate names locally, screens the full batch over DNS, confirms the
+          strongest openings against registry RDAP and checks finalists against the Internet Archive.
+          A registered but undelegated domain can look absent over DNS, so the interface distinguishes
+          a fast screen from a registry-confirmed result.
         </p>
         <p>
           Read the primary references: the{" "}
@@ -94,14 +104,6 @@ export default function AboutPage() {
           , the{" "}
           <Link href="https://www.godaddy.com/en-uk/help/make-a-call-to-the-govalue-api-41963" target="_blank" rel="noreferrer" className="underline decoration-line-strong underline-offset-4 hover:text-ink">
             GoValue API reference
-          </Link>{" "}
-          ,{" "}
-          <Link href="https://www.rfc-editor.org/info/rfc10023/" target="_blank" rel="noreferrer" className="underline decoration-line-strong underline-offset-4 hover:text-ink">
-            RFC 10023
-          </Link>
-          , the{" "}
-          <Link href="https://forsaledns.net/developers" target="_blank" rel="noreferrer" className="underline decoration-line-strong underline-offset-4 hover:text-ink">
-            ForSaleDNS developer documentation
           </Link>{" "}
           and Escrow.com&apos;s{" "}
           <Link href="https://www.escrow.com/news/articles/ai_domains_soar_in_escrow_com_domain_investment_index" target="_blank" rel="noreferrer" className="underline decoration-line-strong underline-offset-4 hover:text-ink">
@@ -125,8 +127,8 @@ export default function AboutPage() {
         </p>
         <p>
           Investor ranking combines name score, modeled liquidity and real registrar carrying cost.
-          The portfolio workspace applies the same analysis to up to twenty names without pretending
-          they will all sell, or sell at the same time.
+          The resulting shortlist still requires human judgment; availability, estimated value and
+          the chance of eventually finding a buyer are separate questions.
         </p>
       </Section>
 
@@ -208,11 +210,11 @@ export default function AboutPage() {
         <p className="label mb-3">Try it</p>
         <SearchForm size="compact" />
         <p className="mt-2 text-[13px] text-ink-3">
-          Or open the{" "}
-          <Link href="/portfolio" className="underline decoration-line-strong underline-offset-4 hover:text-ink">
-            portfolio analyzer
+          Or use{" "}
+          <Link href="/discover" className="underline decoration-line-strong underline-offset-4 hover:text-ink">
+            domain discovery
           </Link>{" "}
-          or use discovery to research a fresh shortlist.
+          to research a fresh shortlist.
         </p>
       </div>
     </main>

@@ -13,10 +13,10 @@ export function SiteHeader() {
             href="/discover"
             className="text-ink-2 transition-colors duration-150 hover:text-ink"
           >
-            discover
+            find domains
           </Link>
           <Link href="/about" className="hidden text-ink-2 transition-colors duration-150 hover:text-ink sm:inline">
-            about
+            methodology
           </Link>
         </nav>
       </div>

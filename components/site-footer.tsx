@@ -9,11 +9,17 @@ export function SiteFooter() {
           Registration data comes from registry RDAP services.
         </p>
         <nav className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:shrink-0 sm:justify-end">
+          <Link href="/" className="transition-colors duration-150 hover:text-ink">
+            domain value checker
+          </Link>
           <Link href="/discover" className="transition-colors duration-150 hover:text-ink">
-            discover
+            find available domains
           </Link>
           <Link href="/about" className="transition-colors duration-150 hover:text-ink">
-            about
+            valuation methodology
+          </Link>
+          <Link href="/privacy" className="transition-colors duration-150 hover:text-ink">
+            privacy
           </Link>
           <span className="tracking-[-0.02em] text-ink-4">howmuchismydomain.com</span>
         </nav>

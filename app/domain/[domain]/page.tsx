@@ -20,11 +20,13 @@ import { SourcesPanel, SourcesPanelSkeleton } from "@/components/domain/sources-
 import { ShareButton } from "@/components/domain/share-button";
 import { StatusChip } from "@/components/domain/status-chip";
 import { WhyPanelStatic } from "@/components/domain/why-panel-static";
+import { JsonLd } from "@/components/seo/json-ld";
 
 import { domainHref, normalizeDomain } from "@/lib/domain/normalize";
 import { explainIntelligence, getStaticAnalysis, loadIntelligence } from "@/lib/domain/intelligence";
 import { estimateText } from "@/components/domain/estimate";
 import { getTldProfile } from "@/lib/domain/tld";
+import { absoluteUrl } from "@/lib/site";
 
 interface DomainPageProps {
   params: Promise<{ domain: string }>;
@@ -51,19 +53,20 @@ export async function generateMetadata({ params }: DomainPageProps): Promise<Met
   // instantly and never block on a registry.
   const { score, valuation } = getStaticAnalysis(result.parsed);
   const name = result.parsed.domain;
-  const description = `Domain score ${score.total}/100. Estimated value ${estimateText(valuation)} (experimental model estimate). Registration data, name analysis and valuation breakdown for ${name}.`;
+  const description = `How much is ${name} worth? See an estimated domain value of ${estimateText(valuation)}, a ${score.total}/100 domain score, registration data and the full appraisal breakdown.`;
 
   return {
-    title: `${name} — domain analysis`,
+    title: `${name} Value — Domain Appraisal & Worth Estimate`,
     description,
     alternates: { canonical: domainHref(name) },
+    robots: { index: true, follow: true },
     openGraph: {
-      type: "article",
-      title: `${name} — domain analysis`,
+      type: "website",
+      title: `${name} Value — Domain Appraisal`,
       description,
       url: domainHref(name),
     },
-    twitter: { card: "summary", title: `${name} — domain analysis`, description },
+    twitter: { card: "summary_large_image", title: `${name} Value — Domain Appraisal`, description },
   };
 }
 
@@ -82,11 +85,45 @@ export default async function DomainPage({ params }: DomainPageProps) {
   }
 
   // Available instantly: no network needed for the name-derived analysis.
-  const { score, features } = getStaticAnalysis(parsed);
+  const { score, features, valuation } = getStaticAnalysis(parsed);
   const tld = getTldProfile(parsed.tld);
+  const pageUrl = absoluteUrl(domainHref(parsed.domain));
+  const pageDescription = `How much is ${parsed.domain} worth? See an estimated domain value of ${estimateText(valuation)}, a ${score.total}/100 domain score, registration data and the full appraisal breakdown.`;
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: `${parsed.domain} value and domain appraisal`,
+        description: pageDescription,
+        isPartOf: { "@id": `${absoluteUrl("/")}#website` },
+        inLanguage: "en",
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Domain value checker",
+            item: absoluteUrl("/"),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: `${parsed.domain} appraisal`,
+            item: pageUrl,
+          },
+        ],
+      },
+    ],
+  };
 
   return (
     <main className="mx-auto w-full max-w-5xl px-5 pt-7 sm:px-8 sm:pt-9">
+      <JsonLd data={structuredData} />
       <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-[12.5px] text-ink-3">
         <Link href="/" className="transition-colors duration-150 hover:text-ink">
           Home

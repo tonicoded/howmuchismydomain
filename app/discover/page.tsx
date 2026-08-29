@@ -5,12 +5,6 @@ import { DiscoveryResults, DiscoveryResultsSkeleton } from "@/components/discove
 import { parseDiscoveryParams } from "@/lib/domain/discover";
 import { Panel } from "@/components/ui/panel";
 
-export const metadata: Metadata = {
-  title: "discover",
-  description:
-    "Find domain names that are still available. Candidates are generated from a seed word, screened for real availability over DNS, confirmed against registry RDAP, then scored and valued.",
-};
-
 interface DiscoverPageProps {
   searchParams: Promise<{
     q?: string;
@@ -19,6 +13,29 @@ interface DiscoverPageProps {
     mode?: string;
     min?: string;
   }>;
+}
+
+const discoverDescription =
+  "Find available domain names from a seed word. Generate short brand ideas, screen real DNS availability, confirm with registry RDAP and compare registration costs.";
+
+export async function generateMetadata({ searchParams }: DiscoverPageProps): Promise<Metadata> {
+  const params = await searchParams;
+  const hasSearch = Object.values(params).some((value) =>
+    Array.isArray(value) ? value.length > 0 : Boolean(value?.trim()),
+  );
+
+  return {
+    title: "Find Available Domain Names — Free Domain Name Generator",
+    description: discoverDescription,
+    alternates: { canonical: "/discover" },
+    robots: hasSearch ? { index: false, follow: true } : { index: true, follow: true },
+    openGraph: {
+      type: "website",
+      url: "/discover",
+      title: "Find Available Domain Names",
+      description: discoverDescription,
+    },
+  };
 }
 
 export default async function DiscoverPage({ searchParams }: DiscoverPageProps) {

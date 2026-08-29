@@ -4,39 +4,49 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { getSiteUrl, SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
-const FALLBACK_SITE_URL = "https://howmuchismydomain.com";
-
-function getMetadataBase(): URL {
-  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (!configured) return new URL(FALLBACK_SITE_URL);
-
-  try {
-    return new URL(configured.includes("://") ? configured : `https://${configured}`);
-  } catch {
-    return new URL(FALLBACK_SITE_URL);
-  }
-}
+const googleSiteVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
 
 export const metadata: Metadata = {
-  metadataBase: getMetadataBase(),
+  metadataBase: getSiteUrl(),
   title: {
-    default: "howmuchismydomain — domain intelligence and valuation",
-    template: "%s · howmuchismydomain",
+    default: "Free Domain Value Checker — How Much Is My Domain Worth?",
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "Search any domain for an estimated valuation, registration data and market intelligence. Free, fast and transparent about what is measured and what is estimated.",
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  category: "business",
+  creator: SITE_NAME,
+  manifest: "/manifest.webmanifest",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  verification: googleSiteVerification ? { google: googleSiteVerification } : undefined,
   openGraph: {
     type: "website",
-    siteName: "howmuchismydomain",
-    title: "howmuchismydomain — domain intelligence and valuation",
-    description:
-      "Search any domain for an estimated valuation, registration data and market intelligence.",
+    url: "/",
+    siteName: SITE_NAME,
+    title: "Free Domain Value Checker — How Much Is My Domain Worth?",
+    description: SITE_DESCRIPTION,
+    locale: "en_US",
   },
-  twitter: { card: "summary" },
+  twitter: {
+    card: "summary_large_image",
+    title: "Free Domain Value Checker — How Much Is My Domain Worth?",
+    description: SITE_DESCRIPTION,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
