@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+/*
+ * howmuchismydomain visual system.
+ * warm ivory, charcoal ink, champagne details and restrained depth.
+ */
+@theme {
+  --color-paper: #f5f2eb;
+  --color-paper-sunk: #ede9df;
+  --color-surface: #fcfbf7;
+
+  --color-ink: #191914;
+  --color-ink-2: #59574f;
+  --color-ink-3: #858177;
+  --color-ink-4: #aaa398;
+
+  --color-line: #e4ded2;
+  --color-line-strong: #d1c8b8;
+
+  --color-accent: #a97835;
+  --color-accent-ink: #76501f;
+  --color-accent-soft: #f1e7d6;
+
+  --color-positive: #2c6a4c;
+  --color-positive-soft: #e9f1ec;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--color-paper);
+}
+
+body {
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(circle at 50% -16rem, rgba(169, 120, 53, 0.12), transparent 34rem),
+    linear-gradient(rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0));
+  background-attachment: fixed;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  text-transform: lowercase;
+}
+
+button,
+input,
+select,
+textarea {
+  text-transform: lowercase;
+}
+
+::selection {
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent-ink);
+}
+
+/* quiet editorial labels used throughout the data layouts. */
+@utility label {
+  font-size: var(--text-2xs);
+  line-height: 1rem;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-3);
+  font-weight: 600;
+}
+
+/* Numbers should always align in columns. */
+@utility numeric {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+@utility hairline {
+  border-color: var(--color-line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility animate-rise {
+  animation: rise 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes tape-row {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@utility animate-tape-row {
+  animation: tape-row 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@utility animate-pulse-soft {
+  animation: pulse-soft 1.4s ease-in-out infinite;
+}
+
+@keyframes market-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.market-marquee-window {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 2rem, black calc(100% - 2rem), transparent);
+  mask-image: linear-gradient(to right, transparent, black 2rem, black calc(100% - 2rem), transparent);
+}
+
+.market-marquee-track {
+  animation: market-marquee 54s linear infinite;
+  will-change: transform;
+}
+
+@media (max-width: 639px) {
+  .market-marquee-window {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 0.75rem, black calc(100% - 0.75rem), transparent);
+    mask-image: linear-gradient(to right, transparent, black 0.75rem, black calc(100% - 0.75rem), transparent);
+  }
+
+  .market-marquee-track {
+    animation-duration: 44s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .market-marquee-track {
+    animation: none !important;
+  }
+}
